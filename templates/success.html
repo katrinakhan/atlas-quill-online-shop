@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Order confirmed — Atlas Quill{% endblock %}
+
+{% block content %}
+<section class="page-narrow status-page">
+  <header class="section-head">
+    <h1>Payment received</h1>
+    <p>Stripe confirmed your order. Your cart has been cleared.</p>
+  </header>
+  <a class="btn btn-primary" href="{{ url_for('home') }}#shop">Keep browsing</a>
+</section>
+{% endblock %}

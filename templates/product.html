@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} — Atlas Quill{% endblock %}
+
+{% block content %}
+<section class="product-page">
+  <div class="product-page-media">
+    <img src="{{ product.image_url }}" alt="{{ product.name }}" width="800" height="1000">
+  </div>
+  <div class="product-page-copy">
+    <p class="product-category">{{ product.category }}</p>
+    <h1>{{ product.name }}</h1>
+    <p class="product-price">{{ product.price_display }}</p>
+    <p class="product-desc">{{ product.description }}</p>
+    <form method="post" class="add-form">
+      {{ form.hidden_tag() }}
+      <label for="quantity">Quantity</label>
+      {{ form.quantity(id="quantity", class_="qty-input") }}
+      {{ form.submit(class_="btn btn-primary") }}
+    </form>
+    <p class="back-link"><a href="{{ url_for('home') }}#shop">← Back to shop</a></p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Cart — Atlas Quill{% endblock %}
+
+{% block content %}
+<section class="page-narrow">
+  <header class="section-head">
+    <h1>Your cart</h1>
+    <p>Review quantities, then check out securely with Stripe.</p>
+  </header>
+
+  {% if not items %}
+    <p class="empty-state">Your cart is empty. <a href="{{ url_for('home') }}#shop">Find something curious</a>.</p>
+  {% else %}
+    <ul class="cart-list">
+      {% for item in items %}
+        <li class="cart-row">
+          <img src="{{ item.product.image_url }}" alt="" width="96" height="120">
+          <div class="cart-details">
+            <h2>{{ item.product.name }}</h2>
+            <p>{{ item.product.price_display }} each</p>
+            <form class="cart-qty-form" action="{{ url_for('update_cart', product_id=item.product.id) }}" method="post">
+              <label>
+                Qty
+                <input type="number" name="quantity" min="1" max="20" value="{{ item.quantity }}">
+              </label>
+              <button type="submit" class="btn btn-small">Update</button>
+            </form>
+            <form action="{{ url_for('remove_from_cart', product_id=item.product.id) }}" method="post">
+              <button type="submit" class="link-btn">Remove</button>
+            </form>
+          </div>
+          <p class="cart-line-total">{{ item.line_total_display }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <div class="cart-summary">
+      <p class="cart-total">Total <strong>{{ total_display }}</strong></p>
+      {% if current_user.is_authenticated %}
+        <form action="{{ url_for('checkout') }}" method="post">
+          <button type="submit" class="btn btn-primary">Checkout with Stripe</button>
+        </form>
+      {% else %}
+        <p class="auth-nudge">
+          <a href="{{ url_for('login', next=url_for('cart')) }}">Log in</a>
+          or
+          <a href="{{ url_for('register') }}">create an account</a>
+          to check out.
+        </p>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

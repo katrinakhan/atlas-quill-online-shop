@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Register — Atlas Quill{% endblock %}
+
+{% block content %}
+<section class="page-narrow auth-page">
+  <header class="section-head">
+    <h1>Create account</h1>
+    <p>One account for orders and checkout.</p>
+  </header>
+
+  <form method="post" class="auth-form" novalidate>
+    {{ form.hidden_tag() }}
+    <label>
+      Name
+      {{ form.name(class_="text-input") }}
+      {% for error in form.name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </label>
+    <label>
+      Email
+      {{ form.email(class_="text-input") }}
+      {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </label>
+    <label>
+      Password
+      {{ form.password(class_="text-input") }}
+      {% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </label>
+    <label>
+      Confirm password
+      {{ form.confirm(class_="text-input") }}
+      {% for error in form.confirm.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </label>
+    {{ form.submit(class_="btn btn-primary") }}
+  </form>
+  <p class="auth-switch">Already joined? <a href="{{ url_for('login') }}">Log in</a>.</p>
+</section>
+{% endblock %}

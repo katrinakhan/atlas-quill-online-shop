@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout cancelled — Atlas Quill{% endblock %}
+
+{% block content %}
+<section class="page-narrow status-page">
+  <header class="section-head">
+    <h1>Checkout cancelled</h1>
+    <p>No charge was made. Your cart is still intact.</p>
+  </header>
+  <a class="btn btn-primary" href="{{ url_for('cart') }}">Return to cart</a>
+</section>
+{% endblock %}

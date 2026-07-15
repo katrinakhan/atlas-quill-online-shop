@@ -1,0 +1,48 @@
+Project Reflection — Atlas Quill (Online Shop)
+==============================================
+
+How I approached the project
+----------------------------
+I treated this like the Flask blog projects, but swapped “posts” for
+“products.” First I sketched the user flow: browse → product detail → cart →
+login (if needed) → Stripe Checkout → success/cancel. Then I built in that
+order: models and seed data, catalog pages, session cart, authentication, and
+finally the Stripe Session.create redirect.
+
+Stripe’s hosted Checkout meant I did not need to handle card numbers myself —
+the app builds line items from the cart, creates a Checkout Session, and
+redirects to Stripe’s page.
+
+What was hard
+-------------
+Wiring money safely: prices must be integers in cents, success URLs need the
+CHECKOUT_SESSION_ID placeholder, and keys belong in .env — not in code. Also
+keeping the cart in the session while still tying paid orders to a logged-in
+user took careful route design (cart open to everyone, checkout locked behind
+login).
+
+What was easy
+-------------
+Reusing patterns from the blog: Flask-Login, WTForms, Jinja templates, and
+SQLAlchemy models felt familiar. Adding/removing cart items in the session was
+straightforward once the dict shape was clear.
+
+How I might improve for the next project
+----------------------------------------
+- Add Stripe webhooks so order status updates even if the browser never returns
+  to /checkout/success
+- Persist cart lines in the database for logged-in users across devices
+- Admin UI to add/edit products instead of seeding them in code
+- Order history page for customers
+
+Biggest learning from today
+---------------------------
+Real payments are mostly “prepare the order, hand off to a payment provider,
+then confirm status.” Stripe Checkout removes PCI burden while still teaching
+the full eCommerce loop: catalog, cart, auth, and checkout.
+
+What I would do differently next time
+-------------------------------------
+I would set up Stripe test keys and a tiny “hello checkout” route first, before
+polishing the shop UI — so payment worked end-to-end early. I would also plan
+webhooks from the start instead of only trusting the success redirect.

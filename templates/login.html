@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Log in — Atlas Quill{% endblock %}
+
+{% block content %}
+<section class="page-narrow auth-page">
+  <header class="section-head">
+    <h1>Log in</h1>
+    <p>Access your account to complete checkout.</p>
+  </header>
+
+  <form method="post" class="auth-form" novalidate>
+    {{ form.hidden_tag() }}
+    <label>
+      Email
+      {{ form.email(class_="text-input") }}
+      {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </label>
+    <label>
+      Password
+      {{ form.password(class_="text-input") }}
+      {% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </label>
+    {{ form.submit(class_="btn btn-primary") }}
+  </form>
+  <p class="auth-switch">New here? <a href="{{ url_for('register') }}">Create an account</a>.</p>
+</section>
+{% endblock %}
